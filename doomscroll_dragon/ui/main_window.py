@@ -239,7 +239,7 @@ class MainWindow(QWidget):
         self.focus_timer_label = QLabel("25:00")
         self.focus_timer_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.focus_timer_label.setStyleSheet("font-size: 36px; font-weight: bold; color: #8FD4A4;")
-        self.focus_phase_label = QLabel("Ready to work alongside your dragon")
+        self.focus_phase_label = QLabel("Ready to work alongside your monkey")
         self.focus_phase_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(self.focus_timer_label)
         layout.addWidget(self.focus_phase_label)
@@ -302,11 +302,11 @@ class MainWindow(QWidget):
     ) -> None:
         if snap.phase == FocusPhase.IDLE:
             self.focus_timer_label.setText(f"{self.focus_mins_spin.value():02d}:00")
-            self.focus_phase_label.setText("Ready to work alongside your dragon")
+            self.focus_phase_label.setText("Ready to work alongside your monkey")
             self.pause_focus_btn.setText("Pause")
         elif snap.phase == FocusPhase.FOCUSING:
             self.focus_timer_label.setText(format_mmss(snap.remaining_seconds))
-            self.focus_phase_label.setText("Focusing — your dragon is at its desk")
+            self.focus_phase_label.setText("Focusing — your monkey is at its desk")
             self.pause_focus_btn.setText("Pause")
         elif snap.phase == FocusPhase.PAUSED:
             self.focus_timer_label.setText(format_mmss(snap.remaining_seconds))
@@ -463,7 +463,7 @@ class MainWindow(QWidget):
             self.palette_combo.addItem(name.title(), name)
         self.palette_combo.currentIndexChanged.connect(self._emit_settings_changed)
 
-        self.wandering_cb = QCheckBox("Allow dragon to wander around desktop")
+        self.wandering_cb = QCheckBox("Allow monkey to wander around desktop")
         self.wandering_cb.toggled.connect(self._emit_settings_changed)
 
         self.calm_cb = QCheckBox("Calm mode (fewer idle movements)")
@@ -483,8 +483,8 @@ class MainWindow(QWidget):
         self.idle_spin.setSuffix(" sec")
         self.idle_spin.valueChanged.connect(self._emit_settings_changed)
 
-        form.addRow("Dragon Size:", self.scale_combo)
-        form.addRow("Dragon Palette:", self.palette_combo)
+        form.addRow("Monkey Size:", self.scale_combo)
+        form.addRow("Monkey Palette:", self.palette_combo)
         form.addRow("Movement:", self.wandering_cb)
         form.addRow("Animation Pace:", self.calm_cb)
         form.addRow("Audio:", self.sound_cb)

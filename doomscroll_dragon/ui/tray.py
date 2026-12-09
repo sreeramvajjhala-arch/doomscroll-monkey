@@ -22,7 +22,7 @@ class DragonTrayIcon(QSystemTrayIcon):
         self.setToolTip("Doomscroll Dragon")
 
         menu = QMenu()
-        self.toggle_dragon_action = QAction("Hide / Show Dragon", menu)
+        self.toggle_dragon_action = QAction("Hide / Show Monkey", menu)
         self.toggle_dragon_action.triggered.connect(self.toggle_dragon_requested.emit)
 
         self.start_focus_action = QAction("Start Focus Session", menu)

@@ -143,12 +143,12 @@ class DragonWidget(QWidget):
     def _show_context_menu(self, global_pos: QPoint) -> None:
         menu = QMenu(self)
         actions = [
-            ("Pet Dragon", "pet"),
+            ("Pet Monkey", "pet"),
             ("Start Focus", "start_focus"),
             ("Pause / Resume Tracking", "toggle_tracking"),
             ("Open Reports", "open_reports"),
             ("Settings", "open_settings"),
-            ("Hide Dragon", "hide_dragon"),
+            ("Hide Monkey", "hide_dragon"),
             ("Quit", "quit"),
         ]
         for text, code in actions:
