@@ -277,17 +277,34 @@ class Storage:
         rows = self._conn.execute("SELECT process_name FROM excluded_apps").fetchall()
         return {row["process_name"] for row in rows}
 
+    def resolve_exclusion_aliases(self, name: str) -> set[str]:
+        normalized = name.strip().lower()
+        aliases = {normalized}
+        rows = self._conn.execute(
+            """
+            SELECT pattern, label FROM classification_rules
+            WHERE LOWER(pattern) = ? OR LOWER(label) = ?
+            """,
+            (normalized, normalized),
+        ).fetchall()
+        for row in rows:
+            aliases.add(row["pattern"].strip().lower())
+            aliases.add(row["label"].strip().lower())
+        return aliases
+
     def exclude_app(self, process_name: str, delete_history: bool = False) -> int:
         normalized = process_name.strip().lower()
+        aliases = self.resolve_exclusion_aliases(normalized)
         self._conn.execute(
             "INSERT OR IGNORE INTO excluded_apps (process_name) VALUES (?)",
             (normalized,),
         )
         deleted = 0
-        if delete_history:
+        if delete_history and aliases:
+            placeholders = ",".join("?" for _ in aliases)
             cur = self._conn.execute(
-                "DELETE FROM activity_spans WHERE LOWER(app_label) = ?",
-                (normalized,),
+                f"DELETE FROM activity_spans WHERE LOWER(app_label) IN ({placeholders})",
+                tuple(aliases),
             )
             deleted = cur.rowcount
         self._conn.commit()

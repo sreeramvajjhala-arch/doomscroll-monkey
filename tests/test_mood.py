@@ -22,7 +22,7 @@ def test_hysteresis_prevents_rapid_mood_flicker():
     t0 = datetime(2026, 12, 9, 14, 0)
     s1 = engine.evaluate(t0, [], False, False, True, False)
     assert s1.mood == Mood.SLEEPY
-    spans = [ActivitySpan(t0, t0 + timedelta(minutes=20), "Code.exe", Category.WORK)]
+    spans = [ActivitySpan(t0 - timedelta(minutes=15), t0 + timedelta(minutes=5), "Code.exe", Category.WORK)]
     s2 = engine.evaluate(t0 + timedelta(seconds=30), spans, False, False, False, False)
     assert s2.mood == Mood.SLEEPY
     s3 = engine.evaluate(t0 + timedelta(seconds=301), spans, False, False, False, False)

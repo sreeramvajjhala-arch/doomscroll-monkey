@@ -79,9 +79,14 @@ class MoodEngine:
         if now.hour >= 23 or now.hour < 5:
             return MoodSnapshot(Mood.SLEEPY, "Getting cozy in the late hours")
 
+        window_start = now - timedelta(minutes=75)
         totals: dict[Category, int] = {cat: 0 for cat in Category}
         for span in recent_spans:
-            totals[span.category] = totals.get(span.category, 0) + span.duration_seconds
+            clipped_start = max(span.started_at, window_start)
+            clipped_end = min(span.ended_at, now)
+            secs = int((clipped_end - clipped_start).total_seconds())
+            if secs > 0:
+                totals[span.category] = totals.get(span.category, 0) + secs
 
         work_learn = totals[Category.WORK] + totals[Category.LEARNING]
         creative = totals[Category.CREATIVE]

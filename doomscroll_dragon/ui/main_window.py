@@ -173,10 +173,13 @@ class MainWindow(QWidget):
         self.weekly_chart.setVisible(mode == "weekly")
         self._emit_report_refresh()
 
-    def _emit_report_refresh(self) -> None:
+    def current_report_query(self) -> tuple[str, date]:
         qd = self.date_edit.date()
-        chosen = date(qd.year(), qd.month(), qd.day())
-        self.report_refresh_requested.emit(self._report_mode, chosen)
+        return self._report_mode, date(qd.year(), qd.month(), qd.day())
+
+    def _emit_report_refresh(self) -> None:
+        mode, chosen = self.current_report_query()
+        self.report_refresh_requested.emit(mode, chosen)
 
     def set_daily_report(self, report: DailyReport) -> None:
         self.weekly_chart.setVisible(False)
@@ -252,9 +255,11 @@ class MainWindow(QWidget):
         self.focus_mins_spin = QSpinBox()
         self.focus_mins_spin.setRange(1, 240)
         self.focus_mins_spin.setValue(25)
+        self.focus_mins_spin.valueChanged.connect(self._emit_settings_changed)
         self.break_mins_spin = QSpinBox()
         self.break_mins_spin.setRange(0, 60)
         self.break_mins_spin.setValue(5)
+        self.break_mins_spin.valueChanged.connect(self._emit_settings_changed)
         custom_row.addWidget(QLabel("Focus (min):"))
         custom_row.addWidget(self.focus_mins_spin)
         custom_row.addWidget(QLabel("Break (min):"))
@@ -292,7 +297,9 @@ class MainWindow(QWidget):
         self.focus_mins_spin.setValue(work_m)
         self.break_mins_spin.setValue(brk_m)
 
-    def set_focus_state(self, snap: FocusSnapshot, recent_sessions: list[FocusSession]) -> None:
+    def set_focus_state(
+        self, snap: FocusSnapshot, recent_sessions: list[FocusSession] | None = None
+    ) -> None:
         if snap.phase == FocusPhase.IDLE:
             self.focus_timer_label.setText(f"{self.focus_mins_spin.value():02d}:00")
             self.focus_phase_label.setText("Ready to work alongside your dragon")
@@ -309,15 +316,16 @@ class MainWindow(QWidget):
             self.focus_timer_label.setText(format_mmss(snap.remaining_seconds))
             self.focus_phase_label.setText("Break time — take a breather")
 
-        self.focus_history_list.clear()
-        if not recent_sessions:
-            self.focus_history_list.addItem("No focus sessions recorded yet.")
-        else:
-            for s in recent_sessions[:15]:
-                stamp = s.started_at.strftime("%b %d %H:%M")
-                self.focus_history_list.addItem(
-                    f"{stamp} — {format_duration(s.actual_seconds)} / {format_duration(s.planned_seconds)} ({s.status.value})"
-                )
+        if recent_sessions is not None:
+            self.focus_history_list.clear()
+            if not recent_sessions:
+                self.focus_history_list.addItem("No focus sessions recorded yet.")
+            else:
+                for s in recent_sessions[:15]:
+                    stamp = s.started_at.strftime("%b %d %H:%M")
+                    self.focus_history_list.addItem(
+                        f"{stamp} — {format_duration(s.actual_seconds)} / {format_duration(s.planned_seconds)} ({s.status.value})"
+                    )
 
     # --------------------------------------------------------------- Categories
     def _build_categories_tab(self) -> None:
@@ -507,6 +515,8 @@ class MainWindow(QWidget):
         self.notif_cb.setChecked(settings.notifications_enabled)
         self.browser_kw_cb.setChecked(settings.browser_keyword_matching)
         self.idle_spin.setValue(settings.idle_threshold_seconds)
+        self.focus_mins_spin.setValue(settings.default_focus_minutes)
+        self.break_mins_spin.setValue(settings.default_break_minutes)
         self._loading_settings = False
 
     def _emit_settings_changed(self) -> None:

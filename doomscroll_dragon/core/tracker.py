@@ -103,6 +103,7 @@ class ActivityTracker:
         if settings.tracking_paused:
             self.flush()
             self.current_span = None
+            self.is_idle = False
             return None
 
         try:
@@ -182,3 +183,9 @@ class ActivityTracker:
         if self.current_span is not None and self.current_span.app_label == app_label:
             self.current_span.category = new_category
             self._storage.upsert_activity_span(self.current_span)
+
+    def on_app_excluded(self, aliases: set[str], deleted_history: bool) -> None:
+        if self.current_span is not None and self.current_span.app_label.lower() in aliases:
+            if not deleted_history:
+                self.flush()
+            self.current_span = None

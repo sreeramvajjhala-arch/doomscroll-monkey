@@ -56,6 +56,9 @@ class FocusController:
         if break_minutes < 0:
             raise ValueError("break_minutes cannot be negative")
 
+        if self._phase in {FocusPhase.FOCUSING, FocusPhase.PAUSED} and self._elapsed_seconds > 0:
+            self.end_early(now)
+
         self._phase = FocusPhase.FOCUSING
         self._started_at = now
         self._planned_seconds = focus_minutes * 60

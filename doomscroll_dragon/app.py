@@ -118,6 +118,8 @@ class DoomscrollDragonApp:
         self.tracker.poll(now or datetime.now(), self.settings)
 
     def step_focus(self, elapsed_seconds: int = 1, now: datetime | None = None) -> None:
+        if self.focus.snapshot().phase == FocusPhase.IDLE:
+            return
         ts = now or datetime.now()
         snap, event = self.focus.tick(elapsed_seconds, now=ts)
         if event == "focus_completed":
@@ -132,7 +134,9 @@ class DoomscrollDragonApp:
                     4000,
                 )
             self._refresh_reports_tab()
-        self._sync_focus_and_popover(snap)
+            self._sync_focus_and_popover(snap, refresh_history=True)
+            return
+        self._sync_focus_and_popover(snap, refresh_history=False)
 
     def refresh_mood(self, now: datetime | None = None) -> None:
         ts = now or datetime.now()
@@ -238,9 +242,12 @@ class DoomscrollDragonApp:
 
     def _toggle_tracking(self) -> None:
         self.settings.tracking_paused = not self.settings.tracking_paused
+        if self.settings.tracking_paused:
+            self.tracker.is_idle = False
         self.storage.save_settings(self.settings)
         self.tray.set_tracking_paused(self.settings.tracking_paused)
-        self._sync_focus_and_popover(self.focus.snapshot())
+        self.refresh_mood()
+        self._sync_focus_and_popover(self.focus.snapshot(), refresh_history=False)
 
     def _start_default_focus(self) -> None:
         if self.focus.snapshot().phase == FocusPhase.IDLE:
@@ -252,7 +259,7 @@ class DoomscrollDragonApp:
         now = datetime.now()
         snap = self.focus.start(focus_minutes, break_minutes, now=now)
         self.refresh_mood(now=now)
-        self._sync_focus_and_popover(snap)
+        self._sync_focus_and_popover(snap, refresh_history=True)
 
     def _toggle_focus_pause(self) -> None:
         phase = self.focus.snapshot().phase
@@ -284,7 +291,10 @@ class DoomscrollDragonApp:
         self._refresh_categories_tab()
 
     def _on_exclude_app(self, process_name: str, delete_history: bool) -> None:
+        aliases = self.storage.resolve_exclusion_aliases(process_name)
         self.storage.exclude_app(process_name, delete_history=delete_history)
+        self.tracker.on_app_excluded(aliases, deleted_history=delete_history)
+        self.refresh_mood()
         self._refresh_categories_tab()
         self._refresh_reports_tab()
 
@@ -314,8 +324,8 @@ class DoomscrollDragonApp:
             self.main_window.set_daily_report(self.reports.daily_report(chosen_day))
 
     def _refresh_reports_tab(self) -> None:
-        today = date.today()
-        self.main_window.set_daily_report(self.reports.daily_report(today))
+        mode, chosen_day = self.main_window.current_report_query()
+        self._on_report_refresh(mode, chosen_day)
 
     def _refresh_categories_tab(self) -> None:
         self.main_window.set_categories_data(
@@ -324,21 +334,23 @@ class DoomscrollDragonApp:
             self.storage.list_excluded_apps(),
         )
 
-    def _sync_focus_and_popover(self, snap) -> None:
+    def _sync_focus_and_popover(self, snap, refresh_history: bool = False) -> None:
         self.popover.update_state(
             self.current_mood.mood,
             self.current_mood.reason,
             snap,
             self.settings.tracking_paused,
         )
-        now = datetime.now()
-        recent = self.storage.get_focus_sessions(now - timedelta(days=7), now + timedelta(days=1))
+        recent = None
+        if refresh_history:
+            now = datetime.now()
+            recent = self.storage.get_focus_sessions(now - timedelta(days=7), now + timedelta(days=1))
         self.main_window.set_focus_state(snap, recent)
 
     def _refresh_all_views(self) -> None:
         self._refresh_reports_tab()
         self._refresh_categories_tab()
-        self._sync_focus_and_popover(self.focus.snapshot())
+        self._sync_focus_and_popover(self.focus.snapshot(), refresh_history=True)
 
     def _quit_app(self) -> None:
         self.shutdown()

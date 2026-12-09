@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import QPoint, Qt, Signal
+from PySide6.QtCore import QPoint, Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QGuiApplication, QMouseEvent, QPainter, QPaintEvent
-from PySide6.QtWidgets import QMenu, QWidget
+from PySide6.QtWidgets import QApplication, QMenu, QWidget
 
 from doomscroll_dragon.core.behavior import DragonRenderState, WorkArea
 from doomscroll_dragon.core.models import AnimationName, Mood
@@ -33,6 +33,10 @@ class DragonWidget(QWidget):
         self._moved_during_press = False
         self._press_global_pos = QPoint()
         self._drag_offset = QPoint()
+
+        self._click_timer = QTimer(self)
+        self._click_timer.setSingleShot(True)
+        self._click_timer.timeout.connect(self.clicked.emit)
 
         self.setWindowFlags(
             Qt.WindowType.FramelessWindowHint
@@ -126,11 +130,13 @@ class DragonWidget(QWidget):
             self._dragging = False
             self.setCursor(Qt.CursorShape.OpenHandCursor)
             if not self._moved_during_press:
-                self.clicked.emit()
+                interval = QApplication.doubleClickInterval() if QApplication.instance() else 250
+                self._click_timer.start(min(260, max(150, interval)))
             event.accept()
 
     def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
+            self._click_timer.stop()
             self.double_clicked.emit()
             event.accept()
 

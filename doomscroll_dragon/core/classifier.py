@@ -43,17 +43,22 @@ class ActivityClassifier:
         proc_clean = process_name.strip()
         proc_lower = proc_clean.lower()
 
-        if proc_lower in {e.lower() for e in excluded_apps}:
+        excluded_lower = {e.lower() for e in excluded_apps}
+        if proc_lower in excluded_lower:
             return ClassificationResult(app_label=proc_clean, category=Category.UNKNOWN, excluded=True)
 
         if browser_keyword_matching and proc_lower in KNOWN_BROWSERS and window_title:
             title_lower = window_title.lower()
             for rule in rules:
                 if rule.match_type == "browser_keyword" and rule.pattern and rule.pattern.lower() in title_lower:
+                    if rule.label.lower() in excluded_lower:
+                        return ClassificationResult(app_label=rule.label, category=Category.UNKNOWN, excluded=True)
                     return ClassificationResult(app_label=rule.label, category=rule.category)
 
         for rule in rules:
             if rule.match_type == "process" and rule.pattern.lower() == proc_lower:
+                if rule.label.lower() in excluded_lower:
+                    return ClassificationResult(app_label=rule.label, category=Category.UNKNOWN, excluded=True)
                 return ClassificationResult(app_label=rule.label, category=rule.category)
 
         return ClassificationResult(app_label=proc_clean, category=Category.UNKNOWN)
