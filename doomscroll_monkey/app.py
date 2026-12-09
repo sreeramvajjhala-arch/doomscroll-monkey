@@ -303,6 +303,10 @@ class DoomscrollMonkeyApp:
         self._refresh_categories_tab()
 
     def _on_settings_changed(self, updated: AppSettings) -> None:
+        updated.tracking_paused = self.settings.tracking_paused
+        updated.monkey_x = self.settings.monkey_x
+        updated.monkey_y = self.settings.monkey_y
+        updated.poll_interval_seconds = self.settings.poll_interval_seconds
         self.settings = updated
         self.storage.save_settings(updated)
         self.behavior.set_sprite_px(SPRITE_SIZE * updated.scale)
@@ -311,6 +315,7 @@ class DoomscrollMonkeyApp:
     def _on_clear_history(self) -> None:
         self.storage.clear_activity_history()
         self.tracker.current_span = None
+        self.refresh_mood()
         self._refresh_all_views()
 
     def _open_window(self, tab_index: int) -> None:

@@ -10,7 +10,7 @@ class FakeProbe:
         self._snapshots = list(snapshots)
         self.raise_error = False
 
-    def sample(self, include_window_title: bool) -> ForegroundSnapshot:
+    def sample(self, include_window_title: bool, idle_threshold_seconds: int | None = None) -> ForegroundSnapshot:
         if self.raise_error:
             raise PermissionError("AccessDenied")
         return self._snapshots.pop(0)

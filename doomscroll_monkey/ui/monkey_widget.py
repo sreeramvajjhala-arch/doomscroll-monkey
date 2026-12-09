@@ -84,7 +84,7 @@ class MonkeyWidget(QWidget):
         target_center = QPoint(x + self.width() // 2, y + self.height() // 2)
         chosen = None
         for scr in screens:
-            if scr.availableGeometry().contains(target_center):
+            if scr.geometry().contains(target_center):
                 chosen = scr
                 break
         if chosen is None:

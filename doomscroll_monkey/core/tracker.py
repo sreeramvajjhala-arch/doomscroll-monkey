@@ -24,7 +24,11 @@ class ForegroundSnapshot:
 
 
 class SystemProbe(Protocol):
-    def sample(self, include_window_title: bool) -> ForegroundSnapshot: ...
+    def sample(
+        self,
+        include_window_title: bool,
+        idle_threshold_seconds: int | None = None,
+    ) -> ForegroundSnapshot: ...
 
 
 class _LASTINPUTINFO(ctypes.Structure):
@@ -37,14 +41,26 @@ class _LASTINPUTINFO(ctypes.Structure):
 class Win32SystemProbe:
     """Reads broad foreground process name, idle time, and (only for browsers) window title."""
 
-    def sample(self, include_window_title: bool) -> ForegroundSnapshot:
+    def sample(
+        self,
+        include_window_title: bool,
+        idle_threshold_seconds: int | None = None,
+    ) -> ForegroundSnapshot:
         if sys.platform != "win32":
             return ForegroundSnapshot(None, None, 0.0)
 
         user32 = ctypes.windll.user32
         kernel32 = ctypes.windll.kernel32
+        user32.GetForegroundWindow.restype = wintypes.HWND
+        user32.GetWindowThreadProcessId.argtypes = [
+            wintypes.HWND,
+            ctypes.POINTER(wintypes.DWORD),
+        ]
 
         idle_seconds = self._get_idle_seconds(user32, kernel32)
+        if idle_threshold_seconds is not None and idle_seconds >= idle_threshold_seconds:
+            return ForegroundSnapshot(None, None, idle_seconds)
+
         hwnd = user32.GetForegroundWindow()
         if not hwnd:
             return ForegroundSnapshot(None, None, idle_seconds)
@@ -107,7 +123,10 @@ class ActivityTracker:
             return None
 
         try:
-            snap = self._probe.sample(include_window_title=settings.browser_keyword_matching)
+            snap = self._probe.sample(
+                include_window_title=settings.browser_keyword_matching,
+                idle_threshold_seconds=settings.idle_threshold_seconds,
+            )
         except Exception:
             return None
 
@@ -149,7 +168,7 @@ class ActivityTracker:
             self.current_span is not None
             and self.current_span.app_label == app_label
             and self.current_span.category == category
-            and (now - self.current_span.ended_at) <= max_gap
+            and timedelta(0) <= (now - self.current_span.ended_at) <= max_gap
         ):
             self.current_span.ended_at = tick_end
             if (

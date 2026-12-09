@@ -79,6 +79,8 @@ class Storage:
         self._conn = sqlite3.connect(str(self._path))
         self._conn.row_factory = sqlite3.Row
         self._conn.execute("PRAGMA journal_mode=WAL;")
+        self._rules_cache: list[ClassificationRule] | None = None
+        self._excluded_cache: set[str] | None = None
         self._init_schema()
         self._seed_default_rules()
 
@@ -236,17 +238,20 @@ class Storage:
             (new_category.value, app_label),
         )
         self._conn.commit()
+        self._rules_cache = None
         return cur_spans.rowcount
 
     def list_rules(self) -> list[ClassificationRule]:
+        if self._rules_cache is not None:
+            return list(self._rules_cache)
         rows = self._conn.execute(
             """
             SELECT id, match_type, pattern, label, category, is_default
             FROM classification_rules
-            ORDER BY match_type ASC, label ASC
+            ORDER BY is_default ASC, LENGTH(pattern) DESC, label ASC
             """
         ).fetchall()
-        return [
+        self._rules_cache = [
             ClassificationRule(
                 id=row["id"],
                 match_type=row["match_type"],
@@ -257,6 +262,7 @@ class Storage:
             )
             for row in rows
         ]
+        return list(self._rules_cache)
 
     def add_rule(self, match_type: str, pattern: str, label: str, category: Category) -> int:
         cur = self._conn.execute(
@@ -267,15 +273,20 @@ class Storage:
             (match_type, pattern.strip().lower(), label.strip(), category.value),
         )
         self._conn.commit()
+        self._rules_cache = None
         return int(cur.lastrowid)
 
     def delete_rule(self, rule_id: int) -> None:
         self._conn.execute("DELETE FROM classification_rules WHERE id = ?", (rule_id,))
         self._conn.commit()
+        self._rules_cache = None
 
     def list_excluded_apps(self) -> set[str]:
+        if self._excluded_cache is not None:
+            return set(self._excluded_cache)
         rows = self._conn.execute("SELECT process_name FROM excluded_apps").fetchall()
-        return {row["process_name"] for row in rows}
+        self._excluded_cache = {row["process_name"] for row in rows}
+        return set(self._excluded_cache)
 
     def resolve_exclusion_aliases(self, name: str) -> set[str]:
         normalized = name.strip().lower()
@@ -308,6 +319,7 @@ class Storage:
             )
             deleted = cur.rowcount
         self._conn.commit()
+        self._excluded_cache = None
         return deleted
 
     def unexclude_app(self, process_name: str) -> None:
@@ -316,6 +328,7 @@ class Storage:
             (process_name.strip().lower(),),
         )
         self._conn.commit()
+        self._excluded_cache = None
 
     def record_focus_session(self, session: FocusSession) -> int:
         cur = self._conn.execute(

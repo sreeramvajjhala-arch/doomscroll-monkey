@@ -17,7 +17,7 @@ class StubProbe:
     def __init__(self, snap: ForegroundSnapshot) -> None:
         self.snap = snap
 
-    def sample(self, include_window_title: bool) -> ForegroundSnapshot:
+    def sample(self, include_window_title: bool, idle_threshold_seconds: int | None = None) -> ForegroundSnapshot:
         return self.snap
 
 

@@ -171,6 +171,11 @@ class MainWindow(QWidget):
     def _switch_report_mode(self, mode: str) -> None:
         self._report_mode = mode
         self.weekly_chart.setVisible(mode == "weekly")
+        self.daily_btn.setObjectName("primaryBtn" if mode == "daily" else "")
+        self.weekly_btn.setObjectName("primaryBtn" if mode == "weekly" else "")
+        for btn in (self.daily_btn, self.weekly_btn):
+            btn.style().unpolish(btn)
+            btn.style().polish(btn)
         self._emit_report_refresh()
 
     def current_report_query(self) -> tuple[str, date]:
@@ -255,10 +260,12 @@ class MainWindow(QWidget):
         self.focus_mins_spin = QSpinBox()
         self.focus_mins_spin.setRange(1, 240)
         self.focus_mins_spin.setValue(25)
+        self.focus_mins_spin.setKeyboardTracking(False)
         self.focus_mins_spin.valueChanged.connect(self._emit_settings_changed)
         self.break_mins_spin = QSpinBox()
         self.break_mins_spin.setRange(0, 60)
         self.break_mins_spin.setValue(5)
+        self.break_mins_spin.setKeyboardTracking(False)
         self.break_mins_spin.valueChanged.connect(self._emit_settings_changed)
         custom_row.addWidget(QLabel("Focus (min):"))
         custom_row.addWidget(self.focus_mins_spin)
@@ -481,6 +488,7 @@ class MainWindow(QWidget):
         self.idle_spin = QSpinBox()
         self.idle_spin.setRange(60, 3600)
         self.idle_spin.setSuffix(" sec")
+        self.idle_spin.setKeyboardTracking(False)
         self.idle_spin.valueChanged.connect(self._emit_settings_changed)
 
         form.addRow("Monkey Size:", self.scale_combo)
