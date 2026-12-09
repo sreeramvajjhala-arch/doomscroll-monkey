@@ -1,38 +1,34 @@
-"""Optional subtle retro sound effects synthesized with stdlib wave + QSoundEffect."""
+"""Optional subtle retro sound effects synthesized with stdlib wave + winsound."""
 
 from __future__ import annotations
 
 import math
 import struct
+import sys
 import tempfile
 import wave
 from pathlib import Path
 
-from PySide6.QtCore import QUrl
-from PySide6.QtMultimedia import QSoundEffect
+if sys.platform == "win32":
+    import winsound
+else:
+    winsound = None  # type: ignore[assignment]
 
 
 class SoundPlayer:
     """Plays gentle synthesized retro chimes when enabled; safely no-ops otherwise."""
 
     def __init__(self) -> None:
-        self._effects: dict[str, QSoundEffect] = {}
         self._temp_dir = Path(tempfile.gettempdir()) / "doomscroll_dragon_sfx"
 
     def play(self, name: str, enabled: bool) -> None:
-        if not enabled:
+        if not enabled or winsound is None:
             return
         try:
-            effect = self._effects.get(name)
-            if effect is None:
-                wav_path = self._ensure_wav(name)
-                if wav_path is None:
-                    return
-                effect = QSoundEffect()
-                effect.setSource(QUrl.fromLocalFile(str(wav_path)))
-                effect.setVolume(0.25)
-                self._effects[name] = effect
-            effect.play()
+            wav_path = self._ensure_wav(name)
+            if wav_path is None:
+                return
+            winsound.PlaySound(str(wav_path), winsound.SND_FILENAME | winsound.SND_ASYNC)
         except Exception:
             pass
 
@@ -53,7 +49,7 @@ class SoundPlayer:
                 count = int(sample_rate * dur)
                 for i in range(count):
                     env = min(1.0, i / 200.0, (count - i) / 400.0)
-                    sample = math.sin(2.0 * math.pi * freq * (i / sample_rate)) * 0.35 * env
+                    sample = math.sin(2.0 * math.pi * freq * (i / sample_rate)) * 0.28 * env
                     frames.extend(struct.pack("<h", int(sample * 32767)))
             with wave.open(str(path), "wb") as wf:
                 wf.setnchannels(1)
