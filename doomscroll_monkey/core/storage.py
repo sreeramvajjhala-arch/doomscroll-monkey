@@ -1,4 +1,4 @@
-"""Local SQLite persistence layer for Doomscroll Dragon."""
+"""Local SQLite persistence layer for Doomscroll Monkey."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
-from doomscroll_dragon.core.models import (
+from doomscroll_monkey.core.models import (
     ActivitySpan,
     AppSettings,
     Category,
@@ -65,9 +65,9 @@ DEFAULT_RULES: tuple[tuple[str, str, str, Category], ...] = (
 
 def default_db_path() -> Path:
     base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".local" / "share")
-    folder = base / "DoomscrollDragon"
+    folder = base / "DoomscrollMonkey"
     folder.mkdir(parents=True, exist_ok=True)
-    return folder / "dragon.db"
+    return folder / "monkey.db"
 
 
 class Storage:

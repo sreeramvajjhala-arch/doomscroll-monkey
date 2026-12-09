@@ -1,8 +1,8 @@
 from datetime import datetime, timedelta
 
-from doomscroll_dragon.core.focus import FOCUS_PRESETS, FocusController
-from doomscroll_dragon.core.models import FocusPhase, FocusStatus
-from doomscroll_dragon.core.storage import Storage
+from doomscroll_monkey.core.focus import FOCUS_PRESETS, FocusController
+from doomscroll_monkey.core.models import FocusPhase, FocusStatus
+from doomscroll_monkey.core.storage import Storage
 
 
 def test_complete_focus_transitions_to_break_and_records_session(tmp_path):

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from doomscroll_dragon.core.models import Category
+from doomscroll_monkey.core.models import Category
 
 CATEGORY_COLORS: dict[Category, str] = {
     Category.WORK: "#5FA777",

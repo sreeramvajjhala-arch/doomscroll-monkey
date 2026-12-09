@@ -7,15 +7,15 @@ from datetime import date
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QApplication
 
-from doomscroll_dragon.core.models import (
+from doomscroll_monkey.core.models import (
     AppSettings,
     Category,
     DailyReport,
     DailyTrendPoint,
     FocusSummary,
 )
-from doomscroll_dragon.ui.charts import CategoryBarChartWidget, WeeklyTrendChartWidget
-from doomscroll_dragon.ui.main_window import MainWindow
+from doomscroll_monkey.ui.charts import CategoryBarChartWidget, WeeklyTrendChartWidget
+from doomscroll_monkey.ui.main_window import MainWindow
 
 
 def _app():

@@ -1,5 +1,5 @@
-from doomscroll_dragon.core.models import AnimationName, Category, Mood
-from doomscroll_dragon.core.sprites import (
+from doomscroll_monkey.core.models import AnimationName, Category, Mood
+from doomscroll_monkey.core.sprites import (
     GLYPH_ROLES,
     PALETTES,
     SPRITE_SIZE,

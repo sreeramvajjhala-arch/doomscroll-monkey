@@ -6,11 +6,11 @@ from datetime import date, datetime, timedelta
 
 from PySide6.QtWidgets import QApplication
 
-from doomscroll_dragon.app import DoomscrollDragonApp
-from doomscroll_dragon.core.models import Mood
-from doomscroll_dragon.core.reports import ReportService
-from doomscroll_dragon.core.storage import Storage
-from doomscroll_dragon.core.tracker import ForegroundSnapshot
+from doomscroll_monkey.app import DoomscrollMonkeyApp
+from doomscroll_monkey.core.models import Mood
+from doomscroll_monkey.core.reports import ReportService
+from doomscroll_monkey.core.storage import Storage
+from doomscroll_monkey.core.tracker import ForegroundSnapshot
 
 
 class StubProbe:
@@ -24,7 +24,7 @@ class StubProbe:
 def test_end_to_end_tracking_focus_mood_and_reports(tmp_path):
     _ = QApplication.instance() or QApplication([])
     probe = StubProbe(ForegroundSnapshot("Code.exe", None, 1.0))
-    app = DoomscrollDragonApp(db_path=tmp_path / "e2e.db", probe=probe, start_timers=False)
+    app = DoomscrollMonkeyApp(db_path=tmp_path / "e2e.db", probe=probe, start_timers=False)
     t0 = datetime(2026, 12, 9, 15, 0, 0)
 
     # Simulate 20 contiguous 3-second polls = 60 seconds of active coding

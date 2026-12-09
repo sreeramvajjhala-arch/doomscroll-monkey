@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "doomscroll-dragon"
+name = "doomscroll-monkey"
 version = "0.1.0"
-description = "A lightweight pixel-art desktop dragon companion for focus and mindful reflection."
+description = "A lightweight pixel-art desktop monkey companion for focus and mindful reflection."
 requires-python = ">=3.12"
 dependencies = [
     "PySide6>=6.7",
@@ -13,10 +13,10 @@ dependencies = [
 ]
 
 [project.scripts]
-doomscroll-dragon = "doomscroll_dragon.main:main"
+doomscroll-monkey = "doomscroll_monkey.main:main"
 
 [tool.setuptools.packages.find]
-include = ["doomscroll_dragon*"]
+include = ["doomscroll_monkey*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

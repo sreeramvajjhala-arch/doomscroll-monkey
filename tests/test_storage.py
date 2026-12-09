@@ -1,13 +1,13 @@
 from datetime import datetime, timedelta
 
-from doomscroll_dragon.core.models import (
+from doomscroll_monkey.core.models import (
     ActivitySpan,
     AppSettings,
     Category,
     FocusSession,
     FocusStatus,
 )
-from doomscroll_dragon.core.storage import Storage
+from doomscroll_monkey.core.storage import Storage
 
 
 def test_storage_persists_spans_and_retroactively_reclassifies(tmp_path):

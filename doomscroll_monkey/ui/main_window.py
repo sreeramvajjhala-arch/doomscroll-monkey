@@ -28,8 +28,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from doomscroll_dragon.core.focus import FOCUS_PRESETS, FocusSnapshot
-from doomscroll_dragon.core.models import (
+from doomscroll_monkey.core.focus import FOCUS_PRESETS, FocusSnapshot
+from doomscroll_monkey.core.models import (
     AppSettings,
     Category,
     ClassificationRule,
@@ -38,9 +38,9 @@ from doomscroll_dragon.core.models import (
     FocusSession,
     WeeklyReport,
 )
-from doomscroll_dragon.core.sprites import PALETTES
-from doomscroll_dragon.ui.charts import CategoryBarChartWidget, WeeklyTrendChartWidget
-from doomscroll_dragon.ui.theme import PIXEL_QSS, format_duration, format_mmss
+from doomscroll_monkey.core.sprites import PALETTES
+from doomscroll_monkey.ui.charts import CategoryBarChartWidget, WeeklyTrendChartWidget
+from doomscroll_monkey.ui.theme import PIXEL_QSS, format_duration, format_mmss
 
 ASSIGNABLE_CATEGORIES: tuple[Category, ...] = (
     Category.WORK,
@@ -96,7 +96,7 @@ class MainWindow(QWidget):
 
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("Doomscroll Dragon")
+        self.setWindowTitle("Doomscroll Monkey")
         self.resize(760, 620)
         self.setStyleSheet(PIXEL_QSS)
 
@@ -533,8 +533,8 @@ class MainWindow(QWidget):
             idle_threshold_seconds=self.idle_spin.value(),
             poll_interval_seconds=self._settings.poll_interval_seconds,
             tracking_paused=self._settings.tracking_paused,
-            dragon_x=self._settings.dragon_x,
-            dragon_y=self._settings.dragon_y,
+            monkey_x=self._settings.monkey_x,
+            monkey_y=self._settings.monkey_y,
             default_focus_minutes=self.focus_mins_spin.value(),
             default_break_minutes=self.break_mins_spin.value(),
         )

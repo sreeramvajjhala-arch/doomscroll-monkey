@@ -1,12 +1,12 @@
-"""Autonomous dragon animation and gentle desktop movement controller."""
+"""Autonomous monkey animation and gentle desktop movement controller."""
 
 from __future__ import annotations
 
 import random
 from dataclasses import dataclass
 
-from doomscroll_dragon.core.models import AnimationName, AppSettings, Mood
-from doomscroll_dragon.core.sprites import get_animation
+from doomscroll_monkey.core.models import AnimationName, AppSettings, Mood
+from doomscroll_monkey.core.sprites import get_animation
 
 
 @dataclass(frozen=True)
@@ -18,7 +18,7 @@ class WorkArea:
 
 
 @dataclass(frozen=True)
-class DragonRenderState:
+class MonkeyRenderState:
     animation: AnimationName
     frame_index: int
     mood: Mood
@@ -81,7 +81,7 @@ class BehaviorController:
         is_idle: bool,
         settings: AppSettings,
         work_area: WorkArea,
-    ) -> DragonRenderState:
+    ) -> MonkeyRenderState:
         dt = max(1, dt_ms)
         self._clamp_position(work_area)
 
@@ -94,7 +94,7 @@ class BehaviorController:
                 self._advance_frame(dt, mood)
                 return self._render_state(mood)
 
-        # 2. Active Focus Mode keeps dragon calmly working at its pixel desk
+        # 2. Active Focus Mode keeps monkey calmly working at its pixel desk
         if focus_active:
             self._walk_target_x = None
             self._switch_animation(AnimationName.FOCUS_WORK)
@@ -195,8 +195,8 @@ class BehaviorController:
         self._x = max(float(area.x), min(float(max_x), self._x))
         self._y = max(float(area.y), min(float(max_y), self._y))
 
-    def _render_state(self, mood: Mood) -> DragonRenderState:
-        return DragonRenderState(
+    def _render_state(self, mood: Mood) -> MonkeyRenderState:
+        return MonkeyRenderState(
             animation=self._animation,
             frame_index=self._frame_index,
             mood=mood,

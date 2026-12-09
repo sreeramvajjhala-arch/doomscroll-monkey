@@ -6,8 +6,8 @@ from PySide6.QtCore import QRect, Qt
 from PySide6.QtGui import QColor, QPainter, QPaintEvent, QPen
 from PySide6.QtWidgets import QWidget
 
-from doomscroll_dragon.core.models import Category, DailyTrendPoint
-from doomscroll_dragon.ui.theme import CATEGORY_COLORS, format_duration
+from doomscroll_monkey.core.models import Category, DailyTrendPoint
+from doomscroll_monkey.ui.theme import CATEGORY_COLORS, format_duration
 
 ACTIVE_CATEGORIES: tuple[Category, ...] = (
     Category.WORK,

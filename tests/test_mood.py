@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 
-from doomscroll_dragon.core.models import ActivitySpan, Category, Mood
-from doomscroll_dragon.core.mood import MoodEngine
+from doomscroll_monkey.core.models import ActivitySpan, Category, Mood
+from doomscroll_monkey.core.mood import MoodEngine
 
 
 def test_active_focus_steers_mood_to_focused():

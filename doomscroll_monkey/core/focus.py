@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 
-from doomscroll_dragon.core.models import FocusPhase, FocusSession, FocusStatus
-from doomscroll_dragon.core.storage import Storage
+from doomscroll_monkey.core.models import FocusPhase, FocusSession, FocusStatus
+from doomscroll_monkey.core.storage import Storage
 
 FOCUS_PRESETS: tuple[tuple[int, int], ...] = (
     (25, 5),

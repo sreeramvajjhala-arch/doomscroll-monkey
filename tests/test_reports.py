@@ -1,8 +1,8 @@
 from datetime import date, datetime, timedelta
 
-from doomscroll_dragon.core.models import ActivitySpan, Category, FocusSession, FocusStatus
-from doomscroll_dragon.core.reports import ReportService
-from doomscroll_dragon.core.storage import Storage
+from doomscroll_monkey.core.models import ActivitySpan, Category, FocusSession, FocusStatus
+from doomscroll_monkey.core.reports import ReportService
+from doomscroll_monkey.core.storage import Storage
 
 
 def test_empty_day_and_week_return_honest_zeros(tmp_path):

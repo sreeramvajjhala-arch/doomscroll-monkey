@@ -1,4 +1,4 @@
-"""Frameless, transparent, always-on-top draggable desktop dragon widget."""
+"""Frameless, transparent, always-on-top draggable desktop monkey widget."""
 
 from __future__ import annotations
 
@@ -6,14 +6,14 @@ from PySide6.QtCore import QPoint, Qt, QTimer, Signal
 from PySide6.QtGui import QAction, QGuiApplication, QMouseEvent, QPainter, QPaintEvent
 from PySide6.QtWidgets import QApplication, QMenu, QWidget
 
-from doomscroll_dragon.core.behavior import DragonRenderState, WorkArea
-from doomscroll_dragon.core.models import AnimationName, Mood
-from doomscroll_dragon.core.sprites import SPRITE_SIZE
-from doomscroll_dragon.ui.sprite_renderer import SpriteRenderer
+from doomscroll_monkey.core.behavior import MonkeyRenderState, WorkArea
+from doomscroll_monkey.core.models import AnimationName, Mood
+from doomscroll_monkey.core.sprites import SPRITE_SIZE
+from doomscroll_monkey.ui.sprite_renderer import SpriteRenderer
 
 
-class DragonWidget(QWidget):
-    """Floating pixel-art desktop dragon with drag, click popover, double-click pet, and menu."""
+class MonkeyWidget(QWidget):
+    """Floating pixel-art desktop monkey with drag, click popover, double-click pet, and menu."""
 
     clicked = Signal()
     double_clicked = Signal()
@@ -48,7 +48,7 @@ class DragonWidget(QWidget):
         self.setFixedSize(SPRITE_SIZE * scale, SPRITE_SIZE * scale)
         self.setCursor(Qt.CursorShape.OpenHandCursor)
 
-    def update_render(self, state: DragonRenderState, palette_name: str, scale: int) -> None:
+    def update_render(self, state: MonkeyRenderState, palette_name: str, scale: int) -> None:
         self._palette = palette_name
         if scale != self._scale:
             self._scale = scale
@@ -148,7 +148,7 @@ class DragonWidget(QWidget):
             ("Pause / Resume Tracking", "toggle_tracking"),
             ("Open Reports", "open_reports"),
             ("Settings", "open_settings"),
-            ("Hide Monkey", "hide_dragon"),
+            ("Hide Monkey", "hide_monkey"),
             ("Quit", "quit"),
         ]
         for text, code in actions:

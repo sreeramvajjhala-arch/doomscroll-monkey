@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import defaultdict
 from datetime import date, datetime, time, timedelta
 
-from doomscroll_dragon.core.models import (
+from doomscroll_monkey.core.models import (
     ActivitySpan,
     Category,
     DailyReport,
@@ -15,7 +15,7 @@ from doomscroll_dragon.core.models import (
     FocusSummary,
     WeeklyReport,
 )
-from doomscroll_dragon.core.storage import Storage
+from doomscroll_monkey.core.storage import Storage
 
 
 class ReportService:

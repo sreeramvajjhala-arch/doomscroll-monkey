@@ -1,4 +1,4 @@
-"""System tray icon and menu for unobtrusive access to Doomscroll Dragon."""
+"""System tray icon and menu for unobtrusive access to Doomscroll Monkey."""
 
 from __future__ import annotations
 
@@ -7,10 +7,10 @@ from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import QMenu, QSystemTrayIcon
 
 
-class DragonTrayIcon(QSystemTrayIcon):
-    """System tray controller for showing/hiding the dragon and opening companion views."""
+class MonkeyTrayIcon(QSystemTrayIcon):
+    """System tray controller for showing/hiding the monkey and opening companion views."""
 
-    toggle_dragon_requested = Signal()
+    toggle_monkey_requested = Signal()
     start_focus_requested = Signal()
     toggle_tracking_requested = Signal()
     open_reports_requested = Signal()
@@ -19,11 +19,11 @@ class DragonTrayIcon(QSystemTrayIcon):
 
     def __init__(self, icon: QIcon) -> None:
         super().__init__(icon)
-        self.setToolTip("Doomscroll Dragon")
+        self.setToolTip("Doomscroll Monkey")
 
         menu = QMenu()
-        self.toggle_dragon_action = QAction("Hide / Show Monkey", menu)
-        self.toggle_dragon_action.triggered.connect(self.toggle_dragon_requested.emit)
+        self.toggle_monkey_action = QAction("Hide / Show Monkey", menu)
+        self.toggle_monkey_action.triggered.connect(self.toggle_monkey_requested.emit)
 
         self.start_focus_action = QAction("Start Focus Session", menu)
         self.start_focus_action.triggered.connect(self.start_focus_requested.emit)
@@ -40,7 +40,7 @@ class DragonTrayIcon(QSystemTrayIcon):
         self.quit_action = QAction("Quit", menu)
         self.quit_action.triggered.connect(self.quit_requested.emit)
 
-        menu.addAction(self.toggle_dragon_action)
+        menu.addAction(self.toggle_monkey_action)
         menu.addAction(self.start_focus_action)
         menu.addAction(self.toggle_tracking_action)
         menu.addSeparator()

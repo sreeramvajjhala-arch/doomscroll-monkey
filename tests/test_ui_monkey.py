@@ -5,11 +5,11 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication
 
-from doomscroll_dragon.core.focus import FocusSnapshot
-from doomscroll_dragon.core.models import AnimationName, FocusPhase, Mood
-from doomscroll_dragon.ui.dragon_widget import DragonWidget
-from doomscroll_dragon.ui.quick_popover import QuickPopover
-from doomscroll_dragon.ui.sprite_renderer import SpriteRenderer
+from doomscroll_monkey.core.focus import FocusSnapshot
+from doomscroll_monkey.core.models import AnimationName, FocusPhase, Mood
+from doomscroll_monkey.ui.monkey_widget import MonkeyWidget
+from doomscroll_monkey.ui.quick_popover import QuickPopover
+from doomscroll_monkey.ui.sprite_renderer import SpriteRenderer
 
 
 def _app():
@@ -25,9 +25,9 @@ def test_sprite_renderer_outputs_exact_integer_scaled_pixmap():
     assert (pm_flipped.width(), pm_flipped.height()) == (64, 64)
 
 
-def test_dragon_widget_clamps_offscreen_position_into_work_area():
+def test_monkey_widget_clamps_offscreen_position_into_work_area():
     _app()
-    widget = DragonWidget(SpriteRenderer())
+    widget = MonkeyWidget(SpriteRenderer())
     assert bool(widget.windowFlags() & Qt.WindowType.FramelessWindowHint)
     assert bool(widget.windowFlags() & Qt.WindowType.WindowStaysOnTopHint)
     cx, cy = widget.clamp_to_screens(-9999, 99999)

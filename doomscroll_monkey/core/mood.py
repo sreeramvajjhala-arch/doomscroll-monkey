@@ -1,11 +1,11 @@
-"""Gradual, non-punitive mood engine for Doomscroll Dragon."""
+"""Gradual, non-punitive mood engine for Doomscroll Monkey."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from doomscroll_dragon.core.models import ActivitySpan, Category, Mood
+from doomscroll_monkey.core.models import ActivitySpan, Category, Mood
 
 
 @dataclass(frozen=True)
@@ -15,7 +15,7 @@ class MoodSnapshot:
 
 
 class MoodEngine:
-    """Evaluates the dragon's current mood with gradual hysteresis."""
+    """Evaluates the monkey's current mood with gradual hysteresis."""
 
     def __init__(self, min_dwell_seconds: int = 180) -> None:
         self._min_dwell_seconds = max(0, min_dwell_seconds)
@@ -39,7 +39,7 @@ class MoodEngine:
             self._last_pet_at is not None and (now - self._last_pet_at) <= timedelta(seconds=90)
         )
 
-        # Explicit user/session events respond immediately so the dragon feels alive
+        # Explicit user/session events respond immediately so the monkey feels alive
         if focus_active:
             return self._set(MoodSnapshot(Mood.FOCUSED, "Working right beside you"), now)
         if recently_completed_focus:

@@ -1,7 +1,7 @@
 import random
 
-from doomscroll_dragon.core.behavior import BehaviorController, WorkArea
-from doomscroll_dragon.core.models import AnimationName, AppSettings, Mood
+from doomscroll_monkey.core.behavior import BehaviorController, WorkArea
+from doomscroll_monkey.core.models import AnimationName, AppSettings, Mood
 
 
 def test_focus_active_switches_to_focus_work_animation():

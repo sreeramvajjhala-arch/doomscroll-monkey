@@ -19,7 +19,7 @@ class SoundPlayer:
     """Plays gentle synthesized retro chimes when enabled; safely no-ops otherwise."""
 
     def __init__(self) -> None:
-        self._temp_dir = Path(tempfile.gettempdir()) / "doomscroll_dragon_sfx"
+        self._temp_dir = Path(tempfile.gettempdir()) / "doomscroll_monkey_sfx"
 
     def play(self, name: str, enabled: bool) -> None:
         if not enabled or winsound is None:

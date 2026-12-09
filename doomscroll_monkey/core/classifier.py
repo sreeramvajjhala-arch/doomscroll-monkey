@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from doomscroll_dragon.core.models import Category, ClassificationRule
+from doomscroll_monkey.core.models import Category, ClassificationRule
 
 KNOWN_BROWSERS: frozenset[str] = frozenset(
     {

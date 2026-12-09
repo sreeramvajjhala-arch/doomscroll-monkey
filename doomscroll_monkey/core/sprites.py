@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from doomscroll_dragon.core.models import AnimationName, Mood
+from doomscroll_monkey.core.models import AnimationName, Mood
 
 SPRITE_SIZE = 32
 

@@ -1,5 +1,5 @@
-from doomscroll_dragon.core.classifier import ActivityClassifier
-from doomscroll_dragon.core.models import Category, ClassificationRule
+from doomscroll_monkey.core.classifier import ActivityClassifier
+from doomscroll_monkey.core.models import Category, ClassificationRule
 
 
 def test_browser_keyword_match_discards_raw_title():

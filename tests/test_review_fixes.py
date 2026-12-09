@@ -8,10 +8,10 @@ from PySide6.QtCore import QDate, QEvent, QPointF, Qt
 from PySide6.QtGui import QMouseEvent
 from PySide6.QtWidgets import QApplication
 
-from doomscroll_dragon.app import DoomscrollDragonApp
-from doomscroll_dragon.core.classifier import ActivityClassifier
-from doomscroll_dragon.core.focus import FocusController
-from doomscroll_dragon.core.models import (
+from doomscroll_monkey.app import DoomscrollMonkeyApp
+from doomscroll_monkey.core.classifier import ActivityClassifier
+from doomscroll_monkey.core.focus import FocusController
+from doomscroll_monkey.core.models import (
     ActivitySpan,
     AppSettings,
     Category,
@@ -19,12 +19,12 @@ from doomscroll_dragon.core.models import (
     FocusStatus,
     Mood,
 )
-from doomscroll_dragon.core.mood import MoodEngine
-from doomscroll_dragon.core.storage import Storage
-from doomscroll_dragon.core.tracker import ActivityTracker, ForegroundSnapshot
-from doomscroll_dragon.ui.dragon_widget import DragonWidget
-from doomscroll_dragon.ui.main_window import MainWindow
-from doomscroll_dragon.ui.sprite_renderer import SpriteRenderer
+from doomscroll_monkey.core.mood import MoodEngine
+from doomscroll_monkey.core.storage import Storage
+from doomscroll_monkey.core.tracker import ActivityTracker, ForegroundSnapshot
+from doomscroll_monkey.ui.monkey_widget import MonkeyWidget
+from doomscroll_monkey.ui.main_window import MainWindow
+from doomscroll_monkey.ui.sprite_renderer import SpriteRenderer
 
 
 class _StubProbe:
@@ -59,7 +59,7 @@ def test_exclude_friendly_labeled_app_deletes_history_and_stops_tracking(tmp_pat
 
 def test_refresh_reports_tab_preserves_weekly_mode_and_selected_date(tmp_path):
     _app()
-    app = DoomscrollDragonApp(
+    app = DoomscrollMonkeyApp(
         db_path=tmp_path / "wk.db",
         probe=_StubProbe(ForegroundSnapshot("Code.exe", None, 1.0)),
         start_timers=False,
@@ -71,9 +71,9 @@ def test_refresh_reports_tab_preserves_weekly_mode_and_selected_date(tmp_path):
     app.shutdown()
 
 
-def test_dragon_widget_double_click_cancels_single_click_popover():
+def test_monkey_widget_double_click_cancels_single_click_popover():
     _app()
-    widget = DragonWidget(SpriteRenderer())
+    widget = MonkeyWidget(SpriteRenderer())
     clicked_count = 0
     dbl_count = 0
 
@@ -159,7 +159,7 @@ def test_pausing_tracking_while_idle_clears_idle_flag(tmp_path):
 
 def test_idle_focus_tick_does_not_query_storage(tmp_path, monkeypatch):
     _app()
-    app = DoomscrollDragonApp(
+    app = DoomscrollMonkeyApp(
         db_path=tmp_path / "q.db",
         probe=_StubProbe(ForegroundSnapshot("Code.exe", None, 1.0)),
         start_timers=False,

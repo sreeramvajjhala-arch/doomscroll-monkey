@@ -5,8 +5,8 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QIcon, QImage, QPixmap
 
-from doomscroll_dragon.core.models import AnimationName, Mood
-from doomscroll_dragon.core.sprites import GLYPH_ROLES, SPRITE_SIZE, get_animation, get_palette
+from doomscroll_monkey.core.models import AnimationName, Mood
+from doomscroll_monkey.core.sprites import GLYPH_ROLES, SPRITE_SIZE, get_animation, get_palette
 
 
 class SpriteRenderer:

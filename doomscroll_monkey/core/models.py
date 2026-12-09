@@ -1,4 +1,4 @@
-"""Core data models and enums for Doomscroll Dragon."""
+"""Core data models and enums for Doomscroll Monkey."""
 
 from __future__ import annotations
 
@@ -95,8 +95,8 @@ class AppSettings:
     idle_threshold_seconds: int = 300
     poll_interval_seconds: int = 3
     tracking_paused: bool = False
-    dragon_x: int | None = None
-    dragon_y: int | None = None
+    monkey_x: int | None = None
+    monkey_y: int | None = None
     default_focus_minutes: int = 25
     default_break_minutes: int = 5
 

@@ -1,8 +1,8 @@
 from datetime import datetime, timedelta
 
-from doomscroll_dragon.core.models import AppSettings, Category
-from doomscroll_dragon.core.storage import Storage
-from doomscroll_dragon.core.tracker import ActivityTracker, ForegroundSnapshot
+from doomscroll_monkey.core.models import AppSettings, Category
+from doomscroll_monkey.core.storage import Storage
+from doomscroll_monkey.core.tracker import ActivityTracker, ForegroundSnapshot
 
 
 class FakeProbe:

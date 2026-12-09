@@ -1,4 +1,4 @@
-"""Compact pixel-styled quick popover anchored near the dragon."""
+"""Compact pixel-styled quick popover anchored near the monkey."""
 
 from __future__ import annotations
 
@@ -6,9 +6,9 @@ from PySide6.QtCore import QRect, Qt, Signal
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
-from doomscroll_dragon.core.focus import FocusSnapshot
-from doomscroll_dragon.core.models import FocusPhase, Mood
-from doomscroll_dragon.ui.theme import PIXEL_QSS, format_mmss
+from doomscroll_monkey.core.focus import FocusSnapshot
+from doomscroll_monkey.core.models import FocusPhase, Mood
+from doomscroll_monkey.ui.theme import PIXEL_QSS, format_mmss
 
 
 class QuickPopover(QWidget):

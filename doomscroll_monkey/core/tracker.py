@@ -11,9 +11,9 @@ from typing import Protocol
 
 import psutil
 
-from doomscroll_dragon.core.classifier import KNOWN_BROWSERS, ActivityClassifier
-from doomscroll_dragon.core.models import ActivitySpan, AppSettings, Category
-from doomscroll_dragon.core.storage import Storage
+from doomscroll_monkey.core.classifier import KNOWN_BROWSERS, ActivityClassifier
+from doomscroll_monkey.core.models import ActivitySpan, AppSettings, Category
+from doomscroll_monkey.core.storage import Storage
 
 
 @dataclass(frozen=True)

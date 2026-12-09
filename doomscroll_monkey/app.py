@@ -1,4 +1,4 @@
-"""Top-level application wiring for Doomscroll Dragon."""
+"""Top-level application wiring for Doomscroll Monkey."""
 
 from __future__ import annotations
 
@@ -8,25 +8,25 @@ from pathlib import Path
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication, QSystemTrayIcon
 
-from doomscroll_dragon.core.behavior import BehaviorController
-from doomscroll_dragon.core.classifier import ActivityClassifier
-from doomscroll_dragon.core.focus import FocusController
-from doomscroll_dragon.core.models import AppSettings, Category, FocusPhase, Mood
-from doomscroll_dragon.core.mood import MoodEngine, MoodSnapshot
-from doomscroll_dragon.core.reports import ReportService
-from doomscroll_dragon.core.sprites import SPRITE_SIZE
-from doomscroll_dragon.core.storage import Storage
-from doomscroll_dragon.core.tracker import ActivityTracker, SystemProbe, Win32SystemProbe
-from doomscroll_dragon.ui.dragon_widget import DragonWidget
-from doomscroll_dragon.ui.main_window import MainWindow
-from doomscroll_dragon.ui.quick_popover import QuickPopover
-from doomscroll_dragon.ui.sound import SoundPlayer
-from doomscroll_dragon.ui.sprite_renderer import SpriteRenderer
-from doomscroll_dragon.ui.tray import DragonTrayIcon
+from doomscroll_monkey.core.behavior import BehaviorController
+from doomscroll_monkey.core.classifier import ActivityClassifier
+from doomscroll_monkey.core.focus import FocusController
+from doomscroll_monkey.core.models import AppSettings, Category, FocusPhase, Mood
+from doomscroll_monkey.core.mood import MoodEngine, MoodSnapshot
+from doomscroll_monkey.core.reports import ReportService
+from doomscroll_monkey.core.sprites import SPRITE_SIZE
+from doomscroll_monkey.core.storage import Storage
+from doomscroll_monkey.core.tracker import ActivityTracker, SystemProbe, Win32SystemProbe
+from doomscroll_monkey.ui.monkey_widget import MonkeyWidget
+from doomscroll_monkey.ui.main_window import MainWindow
+from doomscroll_monkey.ui.quick_popover import QuickPopover
+from doomscroll_monkey.ui.sound import SoundPlayer
+from doomscroll_monkey.ui.sprite_renderer import SpriteRenderer
+from doomscroll_monkey.ui.tray import MonkeyTrayIcon
 
 
-class DoomscrollDragonApp:
-    """Wires core engines, SQLite storage, timers, desktop dragon widget, popover, tray, and companion window."""
+class DoomscrollMonkeyApp:
+    """Wires core engines, SQLite storage, timers, desktop monkey widget, popover, tray, and companion window."""
 
     def __init__(
         self,
@@ -45,25 +45,25 @@ class DoomscrollDragonApp:
 
         self.renderer = SpriteRenderer()
         self.sound = SoundPlayer()
-        self.dragon_widget = DragonWidget(self.renderer, self.settings.scale, self.settings.palette)
+        self.monkey_widget = MonkeyWidget(self.renderer, self.settings.scale, self.settings.palette)
         self.popover = QuickPopover()
         self.main_window = MainWindow()
-        self.tray = DragonTrayIcon(self.renderer.render_icon(self.settings.palette))
+        self.tray = MonkeyTrayIcon(self.renderer.render_icon(self.settings.palette))
 
-        work_area = self.dragon_widget.current_work_area()
+        work_area = self.monkey_widget.current_work_area()
         sprite_px = SPRITE_SIZE * self.settings.scale
         init_x = (
-            self.settings.dragon_x
-            if self.settings.dragon_x is not None
+            self.settings.monkey_x
+            if self.settings.monkey_x is not None
             else work_area.x + work_area.width - sprite_px - 36
         )
         init_y = (
-            self.settings.dragon_y
-            if self.settings.dragon_y is not None
+            self.settings.monkey_y
+            if self.settings.monkey_y is not None
             else work_area.y + work_area.height - sprite_px - 24
         )
-        cx, cy = self.dragon_widget.clamp_to_screens(init_x, init_y)
-        self.dragon_widget.move(cx, cy)
+        cx, cy = self.monkey_widget.clamp_to_screens(init_x, init_y)
+        self.monkey_widget.move(cx, cy)
         self.behavior = BehaviorController(cx, cy, sprite_px=sprite_px)
 
         self.main_window.set_settings(self.settings)
@@ -92,7 +92,7 @@ class DoomscrollDragonApp:
     def start(self) -> None:
         self.refresh_mood()
         self._refresh_all_views()
-        self.dragon_widget.show()
+        self.monkey_widget.show()
         if QSystemTrayIcon.isSystemTrayAvailable():
             self.tray.show()
         if self._start_timers:
@@ -108,8 +108,8 @@ class DoomscrollDragonApp:
         for timer in (self._anim_timer, self._tracker_timer, self._focus_timer, self._mood_timer):
             timer.stop()
         self.tracker.flush()
-        self.settings.dragon_x = self.dragon_widget.x()
-        self.settings.dragon_y = self.dragon_widget.y()
+        self.settings.monkey_x = self.monkey_widget.x()
+        self.settings.monkey_y = self.monkey_widget.y()
         self.storage.save_settings(self.settings)
         self.tray.hide()
         self.storage.close()
@@ -128,7 +128,7 @@ class DoomscrollDragonApp:
             self.refresh_mood(now=ts)
             if self.settings.notifications_enabled and QSystemTrayIcon.isSystemTrayAvailable():
                 self.tray.showMessage(
-                    "Doomscroll Dragon",
+                    "Doomscroll Monkey",
                     "Focus session complete! Time for a breather.",
                     QSystemTrayIcon.MessageIcon.Information,
                     4000,
@@ -158,10 +158,10 @@ class DoomscrollDragonApp:
 
     # -------------------------------------------------------------- Internal UI
     def _connect_signals(self) -> None:
-        self.dragon_widget.clicked.connect(self._on_dragon_clicked)
-        self.dragon_widget.double_clicked.connect(self._on_pet)
-        self.dragon_widget.position_changed.connect(self._on_dragon_dragged)
-        self.dragon_widget.context_action.connect(self._on_context_action)
+        self.monkey_widget.clicked.connect(self._on_monkey_clicked)
+        self.monkey_widget.double_clicked.connect(self._on_pet)
+        self.monkey_widget.position_changed.connect(self._on_monkey_dragged)
+        self.monkey_widget.context_action.connect(self._on_context_action)
 
         self.popover.start_focus_requested.connect(self._start_default_focus)
         self.popover.toggle_pause_focus_requested.connect(self._toggle_focus_pause)
@@ -169,7 +169,7 @@ class DoomscrollDragonApp:
         self.popover.open_reports_requested.connect(lambda: self._open_window(0))
         self.popover.pet_requested.connect(self._on_pet)
 
-        self.tray.toggle_dragon_requested.connect(self._toggle_dragon_visibility)
+        self.tray.toggle_monkey_requested.connect(self._toggle_monkey_visibility)
         self.tray.start_focus_requested.connect(self._start_default_focus)
         self.tray.toggle_tracking_requested.connect(self._toggle_tracking)
         self.tray.open_reports_requested.connect(lambda: self._open_window(0))
@@ -197,18 +197,18 @@ class DoomscrollDragonApp:
             focus_active=focus_active,
             is_idle=self.tracker.is_idle,
             settings=self.settings,
-            work_area=self.dragon_widget.current_work_area(),
+            work_area=self.monkey_widget.current_work_area(),
         )
-        self.dragon_widget.update_render(state, self.settings.palette, self.settings.scale)
+        self.monkey_widget.update_render(state, self.settings.palette, self.settings.scale)
 
-    def _on_dragon_clicked(self) -> None:
+    def _on_monkey_clicked(self) -> None:
         self._sync_focus_and_popover(self.focus.snapshot())
-        self.popover.show_near(self.dragon_widget.geometry())
+        self.popover.show_near(self.monkey_widget.geometry())
 
-    def _on_dragon_dragged(self, x: int, y: int) -> None:
+    def _on_monkey_dragged(self, x: int, y: int) -> None:
         self.behavior.set_position(x, y)
-        self.settings.dragon_x = x
-        self.settings.dragon_y = y
+        self.settings.monkey_x = x
+        self.settings.monkey_y = y
 
     def _on_pet(self) -> None:
         now = datetime.now()
@@ -228,17 +228,17 @@ class DoomscrollDragonApp:
             self._open_window(0)
         elif action == "open_settings":
             self._open_window(3)
-        elif action == "hide_dragon":
-            self.dragon_widget.hide()
+        elif action == "hide_monkey":
+            self.monkey_widget.hide()
         elif action == "quit":
             self._quit_app()
 
-    def _toggle_dragon_visibility(self) -> None:
-        if self.dragon_widget.isVisible():
-            self.dragon_widget.hide()
+    def _toggle_monkey_visibility(self) -> None:
+        if self.monkey_widget.isVisible():
+            self.monkey_widget.hide()
         else:
-            self.dragon_widget.show()
-            self.dragon_widget.raise_()
+            self.monkey_widget.show()
+            self.monkey_widget.raise_()
 
     def _toggle_tracking(self) -> None:
         self.settings.tracking_paused = not self.settings.tracking_paused
