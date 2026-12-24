@@ -10,6 +10,10 @@
 ![Storage](https://img.shields.io/badge/storage-Local%20SQLite-003B57?logo=sqlite&logoColor=white)
 ![Telemetry](https://img.shields.io/badge/telemetry-none-success)
 
+<br />
+
+![Doomscroll Monkey](docs/screenshots/00_linkedin_cover.png)
+
 *A 32×32 pixel-art monkey that lives on your screen, develops gradual moods throughout your day, works beside you during Pomodoro sessions, and offers honest daily and weekly reflections.*
 
 </div>
@@ -66,6 +70,18 @@ The monkey transitions smoothly between six moods based on your recent activity 
   - 7-day rolling trend
 
 ---
+
+## Screenshots
+
+| Companion Palettes | 6 Gradual Moods |
+| --- | --- |
+| ![Companion Palettes](docs/screenshots/01_companion_palettes.png) | ![Moods Grid](docs/screenshots/02_moods_grid.png) |
+
+| Focus Mode | Daily Report |
+| --- | --- |
+| ![Focus Mode](docs/screenshots/03_focus_mode.png) | ![Daily Report](docs/screenshots/04_daily_report.png) |
+
+![Weekly Report](docs/screenshots/05_weekly_report.png)
 
 ## Requirements
 

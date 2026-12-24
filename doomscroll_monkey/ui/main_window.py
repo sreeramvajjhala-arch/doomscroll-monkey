@@ -159,7 +159,7 @@ class MainWindow(QWidget):
         self.weekly_chart.setVisible(False)
         layout.addWidget(self.weekly_chart)
 
-        top_box = QGroupBox("Frequently Used Apps & Sites")
+        top_box = QGroupBox("Frequently Used Apps && Sites")
         top_layout = QVBoxLayout(top_box)
         self.top_apps_list = QListWidget()
         self.top_apps_list.setMaximumHeight(130)
