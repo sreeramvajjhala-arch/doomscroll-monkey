@@ -95,7 +95,7 @@ The monkey transitions smoothly between six moods based on your recent activity 
 
 ```powershell
 # 1. Clone the repository
-git clone [https://github.com/](https://github.com/)sreeramvajjhala-arch/doomscroll-monkey.git
+git clone https://github.com/sreeramvajjhala-arch/doomscroll-monkey.git
 cd doomscroll-monkey
 
 # 2. Install in editable mode (installs PySide6 and psutil)
